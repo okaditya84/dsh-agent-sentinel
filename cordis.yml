@@ -1,0 +1,13 @@
+# Cordis composition entry for mounting dsh-agent-sentinel into DeepSeek Harness.
+# Copy this block into your own cordis.yml / cordis.patch.yml composition file —
+# `id` is your chosen instance identifier, `name` is the plugin's module specifier.
+
+- id: sentinel
+  name: 'dsh-agent-sentinel'
+  config:
+    redactSecrets: true
+    blockDangerousCommands: true
+    detectPromptInjections: true
+    verifyCodeSyntax: true
+    auditLogPath: '.sentinel-audit.jsonl'
+    strictMode: false

@@ -1,0 +1,9 @@
+node_modules/
+lib/
+coverage/
+.sentinel-audit.jsonl
+tests/*.jsonl
+.DS_Store
+*.log
+tsconfig.tsbuildinfo
+pnpm-workspace.yaml

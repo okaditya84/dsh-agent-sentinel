@@ -1,0 +1,63 @@
+{
+  "name": "dsh-agent-sentinel",
+  "version": "0.1.0",
+  "description": "Security guard plugin for DeepSeek Harness: secret redaction, a shell command denylist, indirect prompt-injection scanning, and syntax verification on file writes.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "cordis.yml"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "rm -rf lib coverage",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run clean && npm run build && npm run test"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "agent-security",
+    "secret-redaction",
+    "prompt-injection",
+    "syntax-verification"
+  ],
+  "author": "Aditya Jethani <aditya.ce21@sot.pdpu.ac.in>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okaditya84/dsh-agent-sentinel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/okaditya84/dsh-agent-sentinel/issues"
+  },
+  "homepage": "https://github.com/okaditya84/dsh-agent-sentinel#readme",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  },
+  "dependencies": {
+    "typescript": "^5.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0"
+  }
+}
